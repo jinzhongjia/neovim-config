@@ -24,15 +24,6 @@ local function config(name)
     end
 end
 
--- 本机优先加载工作区中的 omp.nvim，便于直接测试未提交改动。
--- 使用 `OMP_NVIM_DEV=0 nvim` 可临时验证 lazy-lock.json 锁定的远端版本。
-local omp_dev_path = vim.fn.expand("~/code/omp.nvim")
-local omp_spec = { "jinzhongjia/omp.nvim" }
-if vim.env.OMP_NVIM_DEV ~= "0" and vim.fn.isdirectory(omp_dev_path) == 1 then
-    omp_spec = { dir = omp_dev_path, name = "omp.nvim" }
-    vim.g.omp_nvim_dev_path = omp_dev_path
-end
-
 require("lazy").setup({
     spec = {
         -- 启动期基础设施：quickfile/bigfile 必须赶在首次读文件前启用。
@@ -291,22 +282,13 @@ require("lazy").setup({
         },
         {
             "MeanderingProgrammer/render-markdown.nvim",
-            ft = { "markdown", "omp_output" },
+            ft = { "markdown" },
             dependencies = {
                 "nvim-treesitter/nvim-treesitter",
                 "saghen/blink.cmp",
             },
             config = config("markdown"),
         },
-
-        -- OMP 按需加载：:Omp 或 <leader>p 前缀首次触发（setup 约 20ms）；
-        -- Copilot 单独在 InsertEnter 加载。
-        vim.tbl_extend("force", omp_spec, {
-            cmd = "Omp",
-            keys = { { "<leader>p", mode = { "n", "x" } } },
-            dependencies = { "folke/snacks.nvim" },
-            config = config("ai"),
-        }),
     },
     defaults = {
         lazy = true,

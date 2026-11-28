@@ -51,7 +51,7 @@
 | TODO | 内置胶水（`plugins/todo.lua`：matchadd + snacks grep） | 启动 |
 | Markdown | render-markdown.nvim | 首个 markdown |
 | 键位速查 | which-key.nvim | VeryLazy |
-| AI | omp.nvim / copilot.lua | 首次 `:Omp` 或 `<leader>p` / InsertEnter |
+| AI | copilot.lua | InsertEnter |
 | 配色 | 自带 `vsmin`（`colors/vsmin.lua` + `lua/vsmin/`，VS Code 风格，默认深色；本机 `local.lua` 写 `background = "auto"/"light"` 才跟随终端或用浅色，`<leader>Tb` 临时切换） | 启动 |
 
 ## 📦 安装指南
@@ -203,7 +203,7 @@ hunk 操作（mini.diff）：`gh` 暂存（operator）· `gH` 撤销 · `[h`/`]h
     ├── surround.lua / todo.lua / which-key.lua / flash.lua
     ├── copilot.lua           # InsertEnter 懒加载
     ├── terminal.lua          # 浮动终端（Snacks.terminal）
-    ├── ai.lua / bufferline.lua
+    ├── bufferline.lua
     ├── mason.lua             # :MasonInstallAll
     ├── lazydev.lua / difftool.lua / ui2.lua
     └── …

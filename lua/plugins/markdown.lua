@@ -4,7 +4,7 @@
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 require("render-markdown").setup({
-    file_types = { "markdown", "omp_output" },
+    file_types = { "markdown" },
 
     anti_conceal = {
         enabled = true,
@@ -32,11 +32,6 @@ require("render-markdown").setup({
                 render_modes = true,
                 sign = { enabled = false },
                 padding = { highlight = "NormalFloat" },
-            },
-        },
-        filetype = {
-            omp_output = {
-                anti_conceal = { enabled = false },
             },
         },
     },

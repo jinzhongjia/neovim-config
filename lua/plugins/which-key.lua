@@ -15,7 +15,6 @@ require("which-key").setup({
         { "<leader>G", group = "Git" },
         { "<leader>i", group = "Inlay hints" },
         { "<leader>n", group = "Neogit" },
-        { "<leader>p", group = "OMP" },
         { "<leader>r", group = "Rename" },
         { "<leader>s", group = "Search / Symbols / Split", mode = { "n", "v" } },
         { "<leader>t", group = "Terminal slots / Pickers" },
