@@ -114,10 +114,14 @@ map("n", "<leader>cs", vim.lsp.buf.signature_help, { desc = "Signature help" })
 -- Terminal keymaps → see lua/plugins/terminal.lua (floating multi-terminal)
 
 -- ── Built-in Undotree (0.12) ─────────────────────────────────
--- 内置可选插件，必须 packadd 才有 :Undotree 命令（之前漏了，报
--- Not an editor command 就是这个原因）
-vim.cmd.packadd("nvim.undotree")
-map("n", "<leader>u", "<cmd>Undotree<CR>", { desc = "Undo tree" })
+-- 内置可选插件，必须 packadd 才有 :Undotree 命令和 undotree 模块。
+-- 不能在这里（lazy.nvim setup 之前）packadd：lazy 会重置 'runtimepath'，
+-- 把包目录踢掉，结果 :Undotree 命令还在、require("undotree") 却找不到。
+-- 改为首次按键时再 packadd，启动路径上也省掉一次 source。
+map("n", "<leader>u", function()
+    vim.cmd.packadd("nvim.undotree")
+    require("undotree").open()
+end, { desc = "Undo tree" })
 
 -- ── DAP (loaded after plugin) ────────────────────────────────
 -- See lua/plugins/dap.lua for DAP-specific keymaps

@@ -1,15 +1,11 @@
 local python = require("core.python")
 
-local function apply_python_settings(config, root)
-    python.apply_lsp_settings(config, root)
-end
-
 return {
     root_markers = python.root_markers,
+    -- settings 在 before_init 之后才赋给 client.settings，这里原地改即可生效
     before_init = function(_, config)
-        apply_python_settings(config, config.root_dir)
+        python.apply_lsp_settings(config, config.root_dir)
     end,
-    on_new_config = apply_python_settings,
     settings = {
         basedpyright = {
             analysis = {

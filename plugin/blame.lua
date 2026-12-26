@@ -6,7 +6,7 @@
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 local api = vim.api
-local uv = vim.loop
+local uv = vim.uv
 
 local enabled = true
 local DELAY = 500

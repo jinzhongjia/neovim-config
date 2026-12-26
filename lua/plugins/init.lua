@@ -39,7 +39,12 @@ require("lazy").setup({
             "nvim-treesitter/nvim-treesitter",
             branch = "main",
             -- Keep installed parsers compatible with the plugin's queries.
-            build = ":TSUpdate",
+            -- 不用 ":TSUpdate"：它是异步的，headless 更新（nvim --headless +Lazy update）
+            -- 时进程会先退出，查询文件已经是新的、parser 还是旧的，ui2 命令行高亮会报
+            -- "Impossible pattern"。这里同步等编译完成。
+            build = function()
+                require("nvim-treesitter").update():wait(300000)
+            end,
             event = { "BufReadPre", "BufNewFile" },
             dependencies = {
                 { "nvim-treesitter/nvim-treesitter-textobjects", branch = "main" },
@@ -70,7 +75,7 @@ require("lazy").setup({
             opts = {},
         },
         {
-            "echasnovski/mini.diff",
+            "nvim-mini/mini.diff",
             event = { "BufReadPre", "BufNewFile" },
             config = config("diff"),
         },
@@ -98,7 +103,7 @@ require("lazy").setup({
             config = config("which-key"),
         },
         {
-            "echasnovski/mini.surround",
+            "nvim-mini/mini.surround",
             keys = {
                 { "gsa", mode = { "n", "x" } },
                 "gsd",
@@ -178,7 +183,7 @@ require("lazy").setup({
             config = config("treesj"),
         },
         {
-            "williamboman/mason.nvim",
+            "mason-org/mason.nvim",
             cmd = {
                 "Mason",
                 "MasonInstall",

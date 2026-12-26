@@ -13,7 +13,7 @@ local is_windows = vim.fn.has("win32") == 1
 local path_sep = is_windows and "\\" or "/"
 local venv_bin = is_windows and "Scripts" or "bin"
 local python_exe = is_windows and "python.exe" or "python"
-local uv = vim.uv or vim.loop
+local uv = vim.uv
 local env_cache = {}
 local refresh = {
     roots = {},
@@ -347,12 +347,12 @@ function M.refresh_lsp(root)
         if client_uses_root(client, root) then
             if client.name == "basedpyright" then
                 M.apply_lsp_settings(client.config, root)
-                client.notify("workspace/didChangeConfiguration", {
+                client:notify("workspace/didChangeConfiguration", {
                     settings = client.config.settings or {},
                 })
             elseif client.name == "ruff" then
                 M.apply_ruff_init_options(client.config, root)
-                client.notify("workspace/didChangeConfiguration", {
+                client:notify("workspace/didChangeConfiguration", {
                     settings = client.config.init_options and client.config.init_options.settings or {},
                 })
             end

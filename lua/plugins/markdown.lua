@@ -16,6 +16,9 @@ require("render-markdown").setup({
         concealcursor = { rendered = "n" },
     },
 
+    -- 没装 latex parser 和 utftex/latex2text，开着只会在 checkhealth 里报警
+    latex = { enabled = false },
+
     completions = {
         blink = { enabled = true },
     },

@@ -3,7 +3,7 @@ if not vim.g.__load_goplements then
 end
 
 local api = vim.api
-local uv = vim.loop
+local uv = vim.uv
 
 -- 配置管理
 local user_config = vim.g.goplements or {}
